@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Photo</title>
+<style>
+body{background:#071426;color:white;font-family:Arial;text-align:center;padding:20px}
+h1{color:#55caff;font-size:34px}
+.card{background:#142840;padding:20px;border-radius:18px;margin:18px auto;max-width:450px}
+input{padding:12px;width:90%;margin:10px;border-radius:8px}
+button{background:#20a9ed;color:#001426;padding:14px;border:0;border-radius:10px;width:95%;font-weight:bold}
+p{color:#bfd4e8}
+</style>
+</head>
+<body>
+<h1>📸 AI Photo</h1>
+<p>Your Face. Your Wedding Photos.</p>
+
+<div class="card">
+<h2>Photographer Panel</h2>
+<input id="event" placeholder="शादी का नाम लिखें">
+<input id="photos" type="file" accept="image/*" multiple>
+<button onclick="createEvent()">Create Wedding Event</button>
+<p id="result"></p>
+</div>
+
+<div class="card">
+<h2>Guest Panel</h2>
+<p>अपनी सेल्फी चुनें और फोटो खोजें।</p>
+<input type="file" accept="image/*" capture="user">
+<button onclick="alert('AI Face Matching अगले चरण में जुड़ेगा।')">Find My Photos</button>
+</div>
+
+<script>
+function createEvent(){
+let name=document.getElementById('event').value;
+let files=document.getElementById('photos').files;
+document.getElementById('result').innerText=
+name && files.length ?
+name+' इवेंट तैयार! '+files.length+' फोटो चुनी गईं।'
+:'शादी का नाम और फोटो चुनें।';
+}
+</script>
+</body>
+</html>
+
